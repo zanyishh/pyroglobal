@@ -1,26 +1,185 @@
 @import "tailwindcss";
 
+/* =========================================
+   PYROGLOBAL — Luxury Editorial Design
+   ========================================= */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Cream & Black Palette */
+  --bg-cream: #F5F4F0;
+  --bg-black: #0C0C0C;
+  --text-dark: #1A1A1A;
+  --text-light: #F5F4F0;
+  --text-muted: #7A7A72;
+  --accent-gold: #B8956A;
+  --accent-gold-light: #D4B896;
+  --border-light: #E0DED8;
+  --border-dark: #252525;
+
+  /* Typography */
+  --font-mono: "Azeret Mono", "SF Mono", "Fira Code", monospace;
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-body: var(--font-inter), "Inter", -apple-system, sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* ---- Base ---- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body);
+  color: var(--text-dark);
+  background-color: var(--bg-cream);
+  line-height: 1.7;
+  overflow-x: hidden;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+
+/* ---- Section Padding ---- */
+.section-padding {
+  padding: 100px 24px;
+}
+
+@media (min-width: 768px) {
+  .section-padding {
+    padding: 140px 60px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .section-padding {
+    padding: 160px 80px;
+  }
+}
+
+/* ---- Oversized Mono Heading ---- */
+.heading-mono {
+  font-family: var(--font-mono);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.03em;
+  line-height: 0.92;
+}
+
+/* ---- Serif Accent ---- */
+.serif-accent {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+
+/* ---- Mono Label ---- */
+.mono-label {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 10px;
+}
+
+/* ---- Section Backgrounds ---- */
+.section-cream {
+  background-color: var(--bg-cream);
+  color: var(--text-dark);
+}
+
+.section-black {
+  background-color: var(--bg-black);
+  color: var(--text-light);
+}
+
+/* ---- Divider Line ---- */
+.divider {
+  width: 48px;
+  height: 1px;
+  background-color: var(--accent-gold);
+}
+
+/* ---- Gold Accent ---- */
+.text-gold {
+  color: var(--accent-gold);
+}
+
+/* ---- Scrollbar ---- */
+::-webkit-scrollbar {
+  width: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-cream);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #bbb;
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #888;
+}
+
+/* ---- Selection ---- */
+::selection {
+  background: var(--accent-gold);
+  color: var(--bg-black);
+}
+
+/* ---- Smooth image hover ---- */
+.img-hover-zoom {
+  overflow: hidden;
+}
+
+.img-hover-zoom img {
+  transition: transform 0.8s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+.img-hover-zoom:hover img {
+  transform: scale(1.06);
+}
+
+/* ---- Luxury button ---- */
+.btn-luxury {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 10px;
+  padding: 18px 36px;
+  transition: all 0.4s cubic-bezier(0.25, 0.1, 0.25, 1);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.btn-luxury-filled {
+  background-color: var(--text-dark);
+  color: var(--bg-cream);
+}
+
+.btn-luxury-filled:hover {
+  background-color: var(--accent-gold);
+  color: var(--bg-black);
+}
+
+.btn-luxury-outline {
+  border: 1px solid var(--text-dark);
+  color: var(--text-dark);
+  background: transparent;
+}
+
+.btn-luxury-outline:hover {
+  background-color: var(--text-dark);
+  color: var(--bg-cream);
 }
